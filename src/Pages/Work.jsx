@@ -2,12 +2,14 @@ import { useState,useEffect } from "react"
 import { RiAddLine, RiCalendarScheduleFill } from "react-icons/ri"
 import ShiftList from "../Components/work/ShiftList.jsx"
 import ShiftForm from "../Components/work/ShiftForm"
+import PayRateSetting from "../Components/work/PayRateSetting.jsx"
 import {saveData,loadData} from "../Util/work/localStorageHelper.js"
 
 export default function Work() {
 
     //useState 
     const [shift, setShift] = useState(()=> loadData("shifts"))
+    const [payRate, setPayRate] = useState()
 
     function focusShiftForm() {
         const dateInput = document.getElementById("shiftDate")
@@ -18,6 +20,8 @@ export default function Work() {
     useEffect(()=>{
         saveData("shifts",shift)
     },[shift])
+
+
 
 
     function renderCard() {
@@ -53,6 +57,10 @@ export default function Work() {
             <p className="text-sm text-neutral-500 mb-5">Manage your working hours with blink of an eye.</p>
             <ShiftForm
                 setShift={setShift}
+            />
+
+            <PayRateSetting 
+                setPayRate={setPayRate}
             />
             {renderCard()}
         </div>
