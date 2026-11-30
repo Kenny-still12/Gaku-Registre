@@ -29,7 +29,7 @@ export default function Work() {
 
         if (shift.length === 0) {
             return (
-                <div className="mt-6 flex flex-col items-center rounded-xl border-2 border-dashed border-neutral-700 px-6 py-12 text-center">
+                <div className="flex flex-col items-center rounded-xl border-2 border-dashed border-neutral-700 px-6 py-12 text-center">
                     <div className="grid size-14 place-items-center rounded-full bg-green-500/10 text-green-500">
                         <RiCalendarScheduleFill className="size-7" />
                     </div>
@@ -53,9 +53,11 @@ export default function Work() {
 
 
     return (
-        <div className="flex flex-col gap-2">
-            <h2 className="font-semibold text-xl">Welcome back</h2>
-            <p className="text-sm text-neutral-500 mb-5">Manage your working hours with blink of an eye.</p>
+        <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-2">
+                <h2 className="font-semibold text-xl">Welcome back</h2>
+                <p className="text-sm text-neutral-500">Manage your working hours in the blink of an eye.</p>
+            </div>
             <ShiftForm
                 setShift={setShift}
             />
@@ -65,7 +67,7 @@ export default function Work() {
                 setPayRate={setPayRate}
             />
 
-            <div className="border border-neutral-700/60 my-8"></div>
+            <div className="border-t border-neutral-600 my-3"></div>
             {renderCard()}
         </div>
     )

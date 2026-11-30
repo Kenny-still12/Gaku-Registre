@@ -1,6 +1,6 @@
 export default function ShiftCard({ shift }) {
 
-    const { id, shiftDate, shiftStartHour, shiftEndTime, shiftBreak, Status } = shift
+    const { id, shiftDate, shiftStartHour, shiftEndTime, shiftBreak, status } = shift
 
     const monthConvert = {
         1: "JAN",
@@ -48,7 +48,7 @@ export default function ShiftCard({ shift }) {
                 </div>
                 {/* status tag <complete> <reserve> */}
                 <div className="self-center rounded-lg bg-green-700 px-3 py-1 shrink-0">
-                    <p className="whitespace-nowrap text-green-300 font-semibold text-sm">{Status}</p>
+                    <p className="whitespace-nowrap text-green-300 font-semibold text-sm">{status}</p>
                 </div>
             </div>
 
