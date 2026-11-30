@@ -9,7 +9,7 @@ export default function Work() {
 
     //useState 
     const [shift, setShift] = useState(()=> loadData("shifts"))
-    const [payRate, setPayRate] = useState()
+    const [payRate, setPayRate] = useState(()=>loadData("payRate",{weekday: 0, saturday: 0, sunday: 0}))
 
     function focusShiftForm() {
         const dateInput = document.getElementById("shiftDate")
@@ -21,6 +21,7 @@ export default function Work() {
         saveData("shifts",shift)
     },[shift])
 
+    useEffect(()=>{saveData("payRate",payRate)},[payRate])
 
 
 
@@ -60,6 +61,7 @@ export default function Work() {
             />
 
             <PayRateSetting 
+                payRate={payRate}
                 setPayRate={setPayRate}
             />
             {renderCard()}
