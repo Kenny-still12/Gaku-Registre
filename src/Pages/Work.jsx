@@ -64,6 +64,8 @@ export default function Work() {
                 payRate={payRate}
                 setPayRate={setPayRate}
             />
+
+            <div className="border border-neutral-700/60 my-8"></div>
             {renderCard()}
         </div>
     )

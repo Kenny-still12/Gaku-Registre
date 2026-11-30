@@ -42,7 +42,7 @@ export default function PayRateSetting({payRate,setPayRate}){
             action=""
             className="flex gap-4 rounded-xl border border-neutral-600 bg-neutral-800 p-5 sm:p-6 "
         >
-            <h2>Pay Rate</h2>
+            <h2 className="text-lg wrap-normal">Pay Rate</h2>
             <input 
             className={inputClassName}
             type="number" 
