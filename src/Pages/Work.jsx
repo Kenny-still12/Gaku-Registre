@@ -1,15 +1,15 @@
-import { useState,useEffect } from "react"
+import { useState, useEffect } from "react"
 import { RiAddLine, RiCalendarScheduleFill } from "react-icons/ri"
 import ShiftList from "../Components/work/ShiftList.jsx"
 import ShiftForm from "../Components/work/ShiftForm"
 import PayRateSetting from "../Components/work/PayRateSetting.jsx"
-import {saveData,loadData} from "../Util/work/localStorageHelper.js"
+import { saveData, loadData } from "../Util/work/localStorageHelper.js"
+import { getTotalHours } from "../Util/work/shiftHours.js"
 
 export default function Work() {
 
-    //useState 
-    const [shift, setShift] = useState(()=> loadData("shifts"))
-    const [payRate, setPayRate] = useState(()=>loadData("payRate",{weekday: 0, saturday: 0, sunday: 0}))
+    const [shift, setShift] = useState(() => loadData("shifts"))
+    const [payRate, setPayRate] = useState(() => loadData("payRate", { weekday: 0, saturday: 0, sunday: 0 }))
 
     function focusShiftForm() {
         const dateInput = document.getElementById("shiftDate")
@@ -17,16 +17,17 @@ export default function Work() {
         dateInput.focus({ preventScroll: true })
     }
 
-    useEffect(()=>{
-        saveData("shifts",shift)
-    },[shift])
+    useEffect(() => {
+        saveData("shifts", shift)
+    }, [shift])
 
-    useEffect(()=>{saveData("payRate",payRate)},[payRate])
+    useEffect(() => {
+        saveData("payRate", payRate)
+    }, [payRate])
 
-
+    const totalHours = getTotalHours(shift)
 
     function renderCard() {
-
         if (shift.length === 0) {
             return (
                 <div className="flex flex-col items-center rounded-xl border-2 border-dashed border-neutral-700 px-6 py-12 text-center">
@@ -48,27 +49,42 @@ export default function Work() {
                 </div>
             )
         }
-        return <ShiftList shift={shift}/>
+        return <ShiftList shift={shift} />
     }
 
-
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
                 <h2 className="font-semibold text-xl">Welcome back</h2>
                 <p className="text-sm text-neutral-500">Manage your working hours in the blink of an eye.</p>
             </div>
-            <ShiftForm
-                setShift={setShift}
-            />
 
-            <PayRateSetting 
-                payRate={payRate}
-                setPayRate={setPayRate}
-            />
+            <ShiftForm setShift={setShift} />
 
-            <div className="border-t border-neutral-600 my-3"></div>
-            {renderCard()}
+            <section className="flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                        <h2 className="text-lg font-semibold">Your Shifts</h2>
+                        <span className="rounded-lg bg-neutral-700 px-2 py-0.5 text-sm text-neutral-300">
+                            {shift.length}
+                        </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-4">
+                        <PayRateSetting
+                            payRate={payRate}
+                            setPayRate={setPayRate}
+                        />
+                        {shift.length > 0 && (
+                            <span className="font-semibold text-green-300">
+                                {totalHours.toFixed(1)} hrs
+                            </span>
+                        )}
+                    </div>
+                </div>
+
+                {renderCard()}
+            </section>
         </div>
     )
 }

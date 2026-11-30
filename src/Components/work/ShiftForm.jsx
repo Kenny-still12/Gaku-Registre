@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { RiAddLine } from "react-icons/ri";
 
 export default function ShiftForm({ setShift }) {
 
@@ -18,7 +19,6 @@ export default function ShiftForm({ setShift }) {
         shiftBreak: "Break",
     }
 
-
     const [formData, setFormData] = useState(initialFormData)
     const [errors, setErrors] = useState({})
 
@@ -34,7 +34,7 @@ export default function ShiftForm({ setShift }) {
         setErrors({});
 
         setShift(prev => [
-            ...prev, 
+            ...prev,
             {
                 ...formData,
                 id: crypto.randomUUID(),
@@ -61,15 +61,13 @@ export default function ShiftForm({ setShift }) {
         }
     }
 
-
-
     function getEmptyFieldErrors(formData) {
         const newErrors = {};
 
         Object.entries(fieldLabels).forEach(([key, label]) => {
             const value = formData[key];
             if (value == null || String(value).trim() === "") {
-                newErrors[key] = `${label} is required`;
+                newErrors[key] = label;
             }
         })
 
@@ -81,33 +79,27 @@ export default function ShiftForm({ setShift }) {
             ? "border-red-500 focus:border-red-500 focus:ring-red-500"
             : "border-neutral-600 focus:border-green-500 focus:ring-green-500";
 
-        return `w-full rounded-xl border-2 bg-neutral-900 text-white outline-none focus:ring-1 py-2 px-3 ${borderClass}`;
+        return `w-full rounded-xl border-2 bg-neutral-900 text-sm text-white outline-none focus:ring-1 py-1.5 px-2.5 ${borderClass}`;
     }
 
-    function renderError(name) {
-        if (!errors[name]) return null;
-
-        return <p className="text-sm text-red-400">{errors[name]}</p>;
-    }
-
+    const missingLabels = Object.values(errors);
+    const errorSummary = missingLabels.length > 0
+        ? `${missingLabels.join(", ")} ${missingLabels.length === 1 ? "is" : "are"} required`
+        : "";
 
     return (
         <form
-            className="rounded-xl border border-neutral-600 bg-neutral-800 p-5 sm:p-6"
+            className="rounded-xl border border-neutral-600 bg-neutral-800 p-4"
             action=""
             onSubmit={(e) => addShift(e)}
         >
+            <h2 className="text-sm font-semibold mb-3">Add Shift</h2>
 
-            <h2 className="text-lg font-semibold mb-5">Add Shift</h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
-                <div
-                    className="flex flex-col gap-2"
-                >
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_auto] lg:items-end">
+                <div className="flex flex-col gap-1">
                     <label
                         htmlFor="shiftDate"
-                        className="text-sm font-medium text-neutral-200"
+                        className="text-xs font-medium text-neutral-400"
                     >Shift Date</label>
                     <input
                         type="date"
@@ -116,16 +108,13 @@ export default function ShiftForm({ setShift }) {
                         className={inputClassName("shiftDate")}
                         value={formData.shiftDate}
                         onChange={(e) => handleChange(e)}
-
                     />
-                    {renderError("shiftDate")}
                 </div>
-                <div
-                    className="flex flex-col gap-2"
-                >
+
+                <div className="flex flex-col gap-1">
                     <label
                         htmlFor="shiftStartHour"
-                        className="text-sm font-medium text-neutral-200"
+                        className="text-xs font-medium text-neutral-400"
                     >Start Time</label>
                     <input
                         type="time"
@@ -135,13 +124,12 @@ export default function ShiftForm({ setShift }) {
                         value={formData.shiftStartHour}
                         onChange={(e) => handleChange(e)}
                     />
-                    {renderError("shiftStartHour")}
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1">
                     <label
                         htmlFor="shiftEndTime"
-                        className="text-sm font-medium text-neutral-200"
+                        className="text-xs font-medium text-neutral-400"
                     >End Time</label>
                     <input
                         type="time"
@@ -151,33 +139,34 @@ export default function ShiftForm({ setShift }) {
                         value={formData.shiftEndTime}
                         onChange={(e) => handleChange(e)}
                     />
-                    {renderError("shiftEndTime")}
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1">
                     <label
                         htmlFor="shiftBreak"
-                        className="text-sm font-medium text-neutral-200"
-                    >Break</label>
+                        className="text-xs font-medium text-neutral-400"
+                    >Break (min)</label>
                     <input
                         type="number"
                         name="shiftBreak"
                         id="shiftBreak"
+                        min="0"
                         className={inputClassName("shiftBreak")}
                         value={formData.shiftBreak}
                         onChange={(e) => handleChange(e)}
                     />
-                    {renderError("shiftBreak")}
                 </div>
-            </div>
 
-            <div className="mt-6 flex justify-end" >
                 <button
                     type="submit"
-                    className="rounded-xl py-1.5 px-6.5 bg-green-600 font-medium text-white transition-colors hover:bg-green-500"
-                >Add</button>
+                    className="col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-transparent py-1.5 px-5 bg-green-600 text-sm font-medium text-white transition-colors hover:bg-green-500"
+                >
+                    <RiAddLine className="size-4" />
+                    Add
+                </button>
             </div>
 
+            {errorSummary && <p className="mt-2 text-sm text-red-400">{errorSummary}</p>}
         </form>
     )
 }
