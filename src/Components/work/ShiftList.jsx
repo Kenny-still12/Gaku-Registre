@@ -1,10 +1,10 @@
 import ShiftCard from "./ShiftCard.jsx"
 
-export default function ShiftList({shift}){
+export default function ShiftList({shift, payRate}){
     return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
         {shift.map((shift) => (
-            <ShiftCard key={shift.id} shift={shift} />
+            <ShiftCard key={shift.id} shift={shift} payRate={payRate} />
         ))}
     </div>
     )

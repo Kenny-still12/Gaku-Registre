@@ -19,3 +19,32 @@ export function getShiftHours(shift) {
 export function getTotalHours(shifts) {
     return shifts.reduce((sum, shift) => sum + getShiftHours(shift), 0);
 }
+
+
+
+
+/// for getting the week days
+
+const dayConvert = {
+    0:"Sunday",
+    1: "Monday",
+    2:"Tuesday",
+    3: "Wednesday",
+    4:"Thursday",
+    5: "Friday",
+    6:"Saturday",
+}
+
+export function getWeekDay(days){
+    const day =  new Date(days)
+
+    const result = day.getDay();
+    
+    if( result === 0 ){
+        return "sunday"
+    } else if(result === 6){
+        return "saturday"
+    } else {
+        return "weekday"
+    }
+}

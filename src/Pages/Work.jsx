@@ -49,7 +49,7 @@ export default function Work() {
                 </div>
             )
         }
-        return <ShiftList shift={shift} />
+        return <ShiftList shift={shift} payRate={payRate}/>
     }
 
     return (
