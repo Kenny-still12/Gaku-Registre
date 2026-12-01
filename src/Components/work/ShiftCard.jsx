@@ -1,3 +1,5 @@
+import { getShiftHours } from "../../Util/work/shiftHours"
+
 export default function ShiftCard({ shift }) {
 
     const { id, shiftDate, shiftStartHour, shiftEndTime, shiftBreak, status } = shift
@@ -26,6 +28,21 @@ export default function ShiftCard({ shift }) {
         const period = hour >= 12 ? "PM" : "AM"
         const hour12 = hour % 12 || 12
         return `${hour12}:${min} ${period}`
+    }
+
+
+    function renderWorkHour(shift){
+        const hour = getShiftHours(shift)
+        const display = Number(hour.toFixed(1))
+
+        try{
+            return(
+                <h2 className="text-green-300 font-semibold text-xl">{display} {display == 1 ?  'hrs' : 'hr'} </h2>
+            )
+        } catch
+        {
+
+        }
     }
 
     return (
@@ -73,7 +90,7 @@ export default function ShiftCard({ shift }) {
                         <p className="text-neutral-500 text-sm">Break : {shiftBreak} min</p>
                     </div>
                     <div className="flex flex-col">
-                        <h2 className="text-green-300 font-semibold text-xl">7.5 hrs</h2>
+                        <h2 className="text-green-300 font-semibold text-xl">{getShiftHours(shift)} hrs</h2>
                         <p className="text-neutral-500 text-sm">Total working time</p>
                     </div>
                 </div>
