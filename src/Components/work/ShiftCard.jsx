@@ -1,10 +1,11 @@
 import { RiPencilLine, RiDeleteBinLine } from "react-icons/ri"
 import { getShiftHours,getWeekDay } from "../../Util/work/shiftHours"
+import { Key } from "lucide-react"
 
 
-export default function ShiftCard({ shift,payRate }) {
+export default function ShiftCard({ shift, setShift, payRate }) {
 
-    const { shiftDate, shiftStartHour, shiftEndTime, shiftBreak, status } = shift
+    const { id,shiftDate, shiftStartHour, shiftEndTime, shiftBreak, status } = shift
 
     const monthConvert = {
         1: "JAN",
@@ -54,6 +55,16 @@ export default function ShiftCard({ shift,payRate }) {
         return <span className="font-semibold text-neutral-200">${totalPay}</span>
     }
 
+
+    function editShift(){
+
+    }
+
+    function deleteShift(id){
+        setShift(prevShift => prevShift.filter(shift => shift.id !== id))
+    }
+
+
     return (
         <section className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-neutral-600 bg-neutral-800 p-4">
             {/* date badge */}
@@ -100,6 +111,7 @@ export default function ShiftCard({ shift,payRate }) {
                         type="button"
                         aria-label="Delete shift"
                         title="Delete shift"
+                        onClick={() => deleteShift(id)}
                         className="grid size-8 place-items-center rounded-lg border border-red-800 text-red-500 transition-colors hover:border-red-900 hover:text-red-700"
                     >
                         <RiDeleteBinLine className="size-4" />
